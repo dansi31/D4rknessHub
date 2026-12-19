@@ -243,18 +243,6 @@ local ScriptsMenu = {
 		Used = false,
 		Repeatable = false
 	};
-	JR15 = {
-		name = MakeRichText("Jerk Off R15", {'Je', 'Of', 'R1'}),
-		URL = "https://pastefy.app/YZoglOyJ/raw",
-		Used = false,
-		Repeatable = true
-	};
-	JR6 = {
-		name = MakeRichText("Jerk Off R6", {'Je', 'Of', 'R'}),
-		URL = "https://pastefy.app/wa3v2Vgm/raw",
-		Used = false,
-		Repeatable = true
-	};
 	Fling = {
 		name = MakeRichText("Fling Menu", {'Fli', 'Me'}),
 		URL = "https://raw.githubusercontent.com/zzmbers-cmyk/Voltages-Keyless-Fling-Gui/refs/heads/main/script",
