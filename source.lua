@@ -1,13 +1,17 @@
-local sound = Instance.new("Sound", gethui())
-sound.SoundId = "rbxassetid://4590662766"
-sound:Play()
-game.Debris:AddItem(sound, sound.TimeLength + 3)
-game:GetService("StarterGui"):SetCore("SendNotification", {
-	Title = "Darkness Hub (System)";
-	Text = 'Loading Script...';
-	Icon = "rbxassetid://134341920489415";
-	Duration = 2.55;
-})
+function Notificate(text)
+	local sound = Instance.new("Sound", gethui())
+	sound.SoundId = "rbxassetid://4590662766"
+	sound:Play()
+	game.Debris:AddItem(sound, sound.TimeLength + 3)
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = "Darkness Hub (System)";
+		Text = text or '*error*';
+		Icon = "rbxassetid://134341920489415";
+		Duration = 2.55;
+	})
+end
+
+Notificate('Loading Script...')
 
 pcall(function() loadstring(game:HttpGet("https://scriptblox.com/ingest/clientv2.lua"))("proj_e33f92336b0a", "1.0.0", false) end)
 
@@ -47,10 +51,10 @@ function CreateGUI(player: Player)
 	local UICorner_5 = Instance.new("UICorner", GuiLocked)
 	local UIStroke_5 = Instance.new("UIStroke", GuiLocked)
 	local Title2 = Instance.new("TextLabel", Frame)
-	--local ds = Instance.new("ImageLabel")
-	--local UICorner10 = Instance.new("UICorner")
-	--local UIStroke10 = Instance.new("UIStroke")
-	--local ds2 = Instance.new("TextLabel")
+	local ds = Instance.new("ImageLabel")
+	local UICorner10 = Instance.new("UICorner")
+	local UIStroke10 = Instance.new("UIStroke")
+	local ds2 = Instance.new("TextLabel")
 	local OpenButton = Instance.new("ImageButton", D4rknessHub)
 	local UICorner_6 = Instance.new("UICorner", OpenButton)
 	local UIStroke_6 = Instance.new("UIStroke", OpenButton)
@@ -215,19 +219,6 @@ function CreateButton(parent: Instance, text: string)
 	return DexExplorer
 end
 
-function Notificate(text, parent)
-	local sound = Instance.new("Sound", parent)
-	sound.SoundId = "rbxassetid://4590662766"
-	sound:Play()
-	game.Debris:AddItem(sound, sound.TimeLength + 3)
-	game:GetService("StarterGui"):SetCore("SendNotification", {
-		Title = "Darkness Hub (System)";
-		Text = text or '[ERROR IN SCRIPT!!!]';
-		Icon = "rbxassetid://134341920489415";
-		Duration = 2.55;
-	})
-end
-
 wait()
 
 local ScriptsMenu = {
@@ -363,12 +354,6 @@ local player = game:GetService('Players').LocalPlayer
 
 local GUI, Container, GridLayout, Locked, Minimize = CreateGUI(player)
 
-task.spawn(function()
-	Notificate('Thanks for executing Darkness Hub! <3', GUI)
-	task.wait(1.12)
-	Notificate('!!!WARNING!! The scripts are not mine!!!', GUI)
-end)
-
 for _, Table in pairs(ScriptsMenu) do
 	wait(0.05)
 	local Button = CreateButton(Container, Table.name)
@@ -387,6 +372,8 @@ for _, Table in pairs(ScriptsMenu) do
 		end
 	end)
 end
+
+Notificate('!!!WARNING!! The scripts are not mine!!!')
 
 local CanDrag = true
 
